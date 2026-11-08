@@ -192,4 +192,20 @@ class ReportViewModelTest {
         assertEquals(List.of("PNH", "REP", "BTB"), loaded);
         assertEquals("Loaded 3 branch(es) for 2026-08.", vm.statusProperty().get());
     }
+    @Test
+    void multipleViewsReceiveUpdatesSimultaneously() {
+        vm.monthProperty().set(AUG);
+        
+        List<String> observer1 = new ArrayList<>();
+        List<String> observer2 = new ArrayList<>();
+        
+        vm.totalRevenueTextProperty().addListener((obs, oldVal, newVal) -> observer1.add(newVal));
+        vm.totalRevenueTextProperty().addListener((obs, oldVal, newVal) -> observer2.add(newVal));
+        
+        vm.generateCommand().execute();
+        jobs.runNext(); // Run the single queued background job
+        
+        assertEquals(List.of("USD 600.00"), observer1);
+        assertEquals(List.of("USD 600.00"), observer2);
+    }
 }

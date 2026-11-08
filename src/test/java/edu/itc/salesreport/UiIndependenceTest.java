@@ -23,6 +23,7 @@ class UiIndependenceTest {
     // toolkit-bound classes in ui/: views, composition roots, Task adapter, benchmark
     private static final List<String> EXEMPT = List.of(
             "ReportView.java", "ReportViewerApp.java",
+            "DashboardView.java", "DashboardWindow.java",
             "FxBackgroundJobs.java", "FrameGapMonitor.java", "LoadBenchmarkApp.java");
 
     private static final List<String> CORE_DIRS = List.of(

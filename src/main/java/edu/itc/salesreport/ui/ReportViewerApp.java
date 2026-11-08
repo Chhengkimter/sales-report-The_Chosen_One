@@ -1,10 +1,11 @@
 package edu.itc.salesreport.ui;
 
-import edu.itc.salesreport.engine.SimpleReportEngine;
 import java.nio.file.Path;
 import java.time.Clock;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+
+import edu.itc.salesreport.engine.SimpleReportEngine;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
@@ -29,6 +30,8 @@ public class ReportViewerApp extends Application {
         stage.setScene(new Scene(new ReportView(vm).root(), 960, 600));
         stage.setTitle("Angkor Mart · Monthly report (MVVM)");
         stage.show();
+        
+        DashboardWindow.open(vm);
     }
 
     @Override
