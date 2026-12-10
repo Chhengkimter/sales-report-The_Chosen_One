@@ -68,7 +68,9 @@ public final class LostUpdateExperiment {
         if (impl.equals("sync")) {
             return new SynchronizedRunningTotals();
         }
-        // Task 3: add "atomic" -> new AtomicRunningTotals()
+        if (impl.equals("atomic")) {
+            return new AtomicRunningTotals();
+        }
         throw new IllegalArgumentException("unknown: " + impl);
     }
 

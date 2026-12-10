@@ -23,7 +23,10 @@ class RunningTotalsTest {
         checkFiftyRuns("sync");
     }
 
-    // Task 3: add a test atomicTotalsAreAlwaysRight() here
+    @Test
+    void atomicTotalsAreAlwaysRight() throws Exception {
+        checkFiftyRuns("atomic");
+    }
 
     private void checkFiftyRuns(String impl) throws Exception {
         int wrong = 0;
