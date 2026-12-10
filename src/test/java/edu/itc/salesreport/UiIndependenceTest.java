@@ -20,6 +20,12 @@ class UiIndependenceTest {
             "import java.awt.",
             "import javax.swing.");
 
+    // toolkit-bound classes in ui/: views, composition roots, Task adapter, benchmark
+    private static final List<String> EXEMPT = List.of(
+            "ReportView.java", "ReportViewerApp.java",
+            "DashboardView.java", "DashboardWindow.java",
+            "FxBackgroundJobs.java", "FrameGapMonitor.java", "LoadBenchmarkApp.java");
+
     private static final List<String> CORE_DIRS = List.of(
             "model",
             "ingest",
@@ -44,10 +50,18 @@ class UiIndependenceTest {
         }
 
         for (Path f : javaFiles) {
+            String fileName = f.getFileName().toString();
+            if (EXEMPT.contains(fileName)) {
+                continue;
+            }
             var lines = Files.readAllLines(f);
             for (String line : lines) {
                 for (String bad : FORBIDDEN) {
                     if (line.trim().startsWith(bad)) {
+                        if (f.startsWith(base.resolve("ui")) &&
+                            (line.trim().startsWith("import javafx.beans.") || line.trim().startsWith("import javafx.collections."))) {
+                            continue;
+                        }
                         fail("Toolkit import found in core file: " + f + " -> " + line);
                     }
                 }

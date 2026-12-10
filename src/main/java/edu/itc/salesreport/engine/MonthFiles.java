@@ -1,0 +1,38 @@
+package edu.itc.salesreport.engine;
+
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.time.YearMonth;
+import java.util.List;
+import java.util.stream.Stream;
+
+/** Small file helpers shared by the Lab-05 engines. */
+public final class MonthFiles {
+    private MonthFiles() {}
+
+    /** data/2026-09/*.csv in sorted order. */
+    public static List<Path> files(YearMonth month, Path dataDir) {
+        try (Stream<Path> s = Files.list(dataDir.resolve(month.toString()))) {
+            return s.filter(p -> p.toString().endsWith(".csv"))
+                    .sorted().toList();
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+    }
+
+    public static List<String> readLines(Path file) {
+        try {
+            return Files.readAllLines(file);
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+    }
+
+    /** "PNH-2026-09-01.csv" gives "PNH". */
+    public static String branchOf(Path file) {
+        String name = file.getFileName().toString();
+        return name.substring(0, name.indexOf('-'));
+    }
+}
