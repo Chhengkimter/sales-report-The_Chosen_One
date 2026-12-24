@@ -33,6 +33,27 @@ public final class ReportAssembler {
                 chain.toSummary("CHAIN"), List.copyOf(anomalies));
     }
 
+    /**
+     * Lab-06: the same last step for engines that collect BranchTotals.
+     * Branches are sorted by name, like in the other assemble method.
+     */
+    public static MonthlyReport assemble(YearMonth month,
+            Map<String, BranchTotals> perBranch) {
+        var anomalies = new ArrayList<String>();
+        var chain = new BranchTotals();
+        var summaries = new ArrayList<BranchSummary>();
+        new TreeMap<>(perBranch).forEach((branch, totals) -> {
+            summaries.add(totals.toSummary(branch));
+            if (totals.invalidRows() > 0) {
+                anomalies.add(branch + ": " + totals.invalidRows()
+                        + " invalid rows");
+            }
+            chain.merge(totals);
+        });
+        return new MonthlyReport(month, List.copyOf(summaries),
+                chain.toSummary("CHAIN"), List.copyOf(anomalies));
+    }
+
     /** Days whose revenue is more than 3 standard deviations from the mean. */
     static List<String> dayAnomalies(String branch,
                                      Map<LocalDate, BigDecimal> days) {

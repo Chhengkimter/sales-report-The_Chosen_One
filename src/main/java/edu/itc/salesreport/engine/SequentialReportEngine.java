@@ -34,4 +34,18 @@ public final class SequentialReportEngine implements ReportEngine {
         }
         return ReportAssembler.assemble(month, branches, invalidRows);
     }
+
+    /** Usage: SequentialReportEngine [yyyy-MM] [dataDir] */
+    public static void main(String[] args) {
+        YearMonth month = YearMonth.parse(args.length > 0 ? args[0] : "2026-09");
+        Path dir = Path.of(args.length > 1 ? args[1] : "data");
+        long t0 = System.nanoTime();
+        MonthlyReport r = new SequentialReportEngine().generate(month, dir);
+        long ms = (System.nanoTime() - t0) / 1_000_000;
+        r.branches().forEach(b -> System.out.printf(
+                "%s revenue=%s receipts=%d%n", b.branch(), b.revenue(),
+                b.receipts()));
+        System.out.printf("CHAIN revenue=%s, %d anomalies in %d ms%n",
+                r.chain().revenue(), r.anomalies().size(), ms);
+    }
 }

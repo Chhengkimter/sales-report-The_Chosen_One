@@ -30,7 +30,8 @@ public final class BranchAccumulator {
         BigDecimal r = t.revenue();
         revenue = revenue.add(r);
         discounts = discounts.add(t.discount());
-        receipts.add(t.receiptNo());
+        // Lab-06: receipt numbers restart every day, so add the date
+        receipts.add(t.date() + "/" + t.receiptNo());
         byCategory.merge(t.category(), r, BigDecimal::add);
         byPayment.merge(t.paymentMethod(), r, BigDecimal::add);
         byDay.merge(t.date(), r, BigDecimal::add);
